@@ -1,8 +1,6 @@
 import { afterAll, beforeAll } from "vitest";
 import { expect, guidePage, test } from "@tailor-platform/e2g/vitest";
-import { startMockServer, type MockServer } from "./mock-server.ts";
-
-const ENDPOINT = "https://your-api.com/graphql";
+import { ENDPOINT, startMockServer, type MockServer } from "./mock-server.ts";
 
 const page = guidePage("quick-start", {
   title: "Quick start",
@@ -12,7 +10,7 @@ const page = guidePage("quick-start", {
 let server: MockServer;
 
 beforeAll(async () => {
-  server = await startMockServer({ createUsers: { id: "1" } });
+  server = await startMockServer(() => ({ createUsers: { id: "1" } }));
 });
 
 afterAll(async () => {
@@ -52,12 +50,6 @@ test("quick start", page, async ({ guide, terminal }) => {
   await guide.step("Ingest the entity's data into your GraphQL API.", async () => {
     const result = await terminal.run(`gql-ingest -e ${server.url} ./my-project/users/entity.json`);
     expect(result.exitCode).toBe(0);
-    await guide.command(result, {
-      replace: [
-        [server.url, ENDPOINT],
-        [/\b\d+ms\b/g, "12ms"],
-        [/\b\d+\.\d+s\b/g, "0.01s"],
-      ],
-    });
+    await guide.command(result, { replace: [[server.url, ENDPOINT]] });
   });
 });

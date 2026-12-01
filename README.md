@@ -626,6 +626,8 @@ entityDependencies:
   items: ["users"]
 ```
 
+The [cross-references guide](docs/guides/cross-references.md) runs this setup end to end and shows its output.
+
 ### YAML Format
 
 YAML provides a more readable alternative:

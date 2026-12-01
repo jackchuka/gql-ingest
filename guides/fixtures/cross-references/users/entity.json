@@ -1,0 +1,10 @@
+{
+  "name": "users",
+  "dataFile": "users.csv",
+  "graphqlFile": "users.graphql",
+  "mapping": { "name": "user_name", "email": "user_email" },
+  "outputCapture": {
+    "key": "$.user_name",
+    "fields": { "id": "$.createUser.id" }
+  }
+}

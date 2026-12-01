@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "pages": [
+    "guides/cross-references.md",
     "guides/quick-start.md"
   ],
   "shots": [

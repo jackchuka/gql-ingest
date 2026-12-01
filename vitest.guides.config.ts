@@ -12,6 +12,11 @@ export default defineConfig({
         cols: 80,
         rows: 12,
         env: { NO_COLOR: "1" },
+        // request timings differ on every run
+        replace: [
+          [/\b\d+ms\b/g, "12ms"],
+          [/\b\d+\.\d+s\b/g, "0.01s"],
+        ],
       },
     }),
     reporters: [

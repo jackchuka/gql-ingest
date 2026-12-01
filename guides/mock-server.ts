@@ -1,17 +1,31 @@
-import { createServer } from "node:http";
+import { createServer, type IncomingHttpHeaders } from "node:http";
+
+export interface MockRequest {
+  headers: IncomingHttpHeaders;
+  variables: Record<string, unknown>;
+}
 
 export interface MockServer {
   url: string;
+  requests: MockRequest[];
   close(): Promise<void>;
 }
 
-// answers every mutation with the same record, which is all a guide needs
-export async function startMockServer(data: Record<string, unknown>): Promise<MockServer> {
+/** A GraphQL endpoint that answers each request with `respond`'s data and keeps what it received. */
+export async function startMockServer(
+  respond: (request: MockRequest) => Record<string, unknown>,
+): Promise<MockServer> {
+  const requests: MockRequest[] = [];
   const server = createServer((request, response) => {
-    request.resume();
+    let body = "";
+    request.setEncoding("utf8");
+    request.on("data", (chunk: string) => (body += chunk));
     request.on("end", () => {
+      const { variables = {} } = JSON.parse(body) as { variables?: Record<string, unknown> };
+      const received = { headers: request.headers, variables };
+      requests.push(received);
       response.setHeader("content-type", "application/json");
-      response.end(JSON.stringify({ data }));
+      response.end(JSON.stringify({ data: respond(received) }));
     });
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -21,6 +35,9 @@ export async function startMockServer(data: Record<string, unknown>): Promise<Mo
   }
   return {
     url: `http://127.0.0.1:${address.port}/graphql`,
+    requests,
     close: () => new Promise((resolve) => server.close(() => resolve())),
   };
 }
+
+export const ENDPOINT = "https://your-api.com/graphql";

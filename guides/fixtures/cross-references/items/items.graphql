@@ -1,0 +1,5 @@
+mutation CreateItem($name: String!, $createdBy: ID!) {
+  createItem(input: { name: $name, createdBy: $createdBy }) {
+    id
+  }
+}
