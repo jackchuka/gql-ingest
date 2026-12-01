@@ -12,6 +12,8 @@ import {
   DEFAULT_DATA_FORMAT,
 } from "../templates";
 
+const DEFAULT_FIELDS = "id,name";
+
 interface AddOptions {
   path: string;
   format?: string;
@@ -29,7 +31,7 @@ export function registerAddCommand(program: Command): void {
     .option("-f, --format <format>", "Data format (csv, json, yaml, jsonl)")
     .option("--fields <fields>", "Comma-separated field names")
     .option("--mutation <name>", "GraphQL mutation name")
-    .option("--no-interactive", "Skip prompts, use defaults only")
+    .option("--no-interactive", "Skip prompts, use defaults for values not given as flags")
     .option("-q, --quiet", "Suppress output", false)
     .action(async (entityName: string, options: AddOptions) => {
       const logger = options.quiet ? noopLogger : createConsoleLogger();
@@ -47,48 +49,44 @@ export function registerAddCommand(program: Command): void {
         // Determine if interactive mode is available
         const isInteractive = options.interactive && process.stdin.isTTY;
 
-        let format: DataFormat;
-        let fields: string[];
-        let mutationName: string;
-
-        if (isInteractive) {
-          // Interactive prompts
-          format = await select({
-            message: "Select data format:",
-            choices: DATA_FORMAT_CHOICES,
-            default: DEFAULT_DATA_FORMAT,
-          });
-
-          const fieldsInput = await input({
-            message: "Enter field names (comma-separated):",
-            default: "id,name",
-          });
-          fields = fieldsInput
-            .split(",")
-            .map((f) => f.trim())
-            .filter(Boolean);
-
-          mutationName = await input({
-            message: "GraphQL mutation name:",
-            default: `Create${toPascalCase(entityName)}`,
-          });
-        } else {
-          // Non-interactive: use options or defaults
-          if (options.format && !isDataFormat(options.format)) {
-            logger.error(
-              `Invalid format. Must be one of: ${DATA_FORMAT_CHOICES.map((c) => c.value).join(", ")}`,
-            );
-            process.exit(1);
-          }
-
-          format =
-            options.format && isDataFormat(options.format) ? options.format : DEFAULT_DATA_FORMAT;
-          fields = options.fields
-            ?.split(",")
-            .map((f) => f.trim())
-            .filter(Boolean) || ["id", "name"];
-          mutationName = options.mutation || `Create${toPascalCase(entityName)}`;
+        if (options.format && !isDataFormat(options.format)) {
+          logger.error(
+            `Invalid format. Must be one of: ${DATA_FORMAT_CHOICES.map((c) => c.value).join(", ")}`,
+          );
+          process.exit(1);
         }
+
+        // A value given as a flag is used as is; prompts only ask for the rest
+        const format: DataFormat =
+          options.format && isDataFormat(options.format)
+            ? options.format
+            : isInteractive
+              ? await select({
+                  message: "Select data format:",
+                  choices: DATA_FORMAT_CHOICES,
+                  default: DEFAULT_DATA_FORMAT,
+                })
+              : DEFAULT_DATA_FORMAT;
+
+        const fieldsInput =
+          options.fields ??
+          (isInteractive
+            ? await input({
+                message: "Enter field names (comma-separated):",
+                default: DEFAULT_FIELDS,
+              })
+            : DEFAULT_FIELDS);
+        const fields = fieldsInput
+          .split(",")
+          .map((f) => f.trim())
+          .filter(Boolean);
+
+        const defaultMutationName = `Create${toPascalCase(entityName)}`;
+        const mutationName =
+          options.mutation ||
+          (isInteractive
+            ? await input({ message: "GraphQL mutation name:", default: defaultMutationName })
+            : defaultMutationName);
 
         // Generate files
         await generateEntityFiles(

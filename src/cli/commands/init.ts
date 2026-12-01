@@ -30,7 +30,7 @@ export function registerInitCommand(program: Command): void {
     .option("-f, --force", "Overwrite existing files", false)
     .option("-q, --quiet", "Suppress output", false)
     .option("--format <format>", "Data format for example entity (csv, json, yaml, jsonl)")
-    .option("--no-interactive", "Skip prompts, use defaults only")
+    .option("--no-interactive", "Skip prompts, use defaults for values not given as flags")
     .action(async (targetPath: string | undefined, options: InitOptions) => {
       const logger = options.quiet ? noopLogger : createConsoleLogger();
       const resolvedPath = path.resolve(targetPath || process.cwd());
@@ -39,16 +39,10 @@ export function registerInitCommand(program: Command): void {
         // Determine if interactive mode is available
         const isInteractive = options.interactive && process.stdin.isTTY;
 
-        // Determine data format
+        // Determine data format: a --format flag is used as is, and skips the prompt
         let format: DataFormat = DEFAULT_DATA_FORMAT;
         if (options.example) {
-          if (isInteractive) {
-            format = await select({
-              message: "Select data format for example entity:",
-              choices: DATA_FORMAT_CHOICES,
-              default: DEFAULT_DATA_FORMAT,
-            });
-          } else if (options.format) {
+          if (options.format) {
             if (!isDataFormat(options.format)) {
               logger.error(
                 `Invalid format. Must be one of: ${DATA_FORMAT_CHOICES.map((c) => c.value).join(", ")}`,
@@ -56,6 +50,12 @@ export function registerInitCommand(program: Command): void {
               process.exit(1);
             }
             format = options.format;
+          } else if (isInteractive) {
+            format = await select({
+              message: "Select data format for example entity:",
+              choices: DATA_FORMAT_CHOICES,
+              default: DEFAULT_DATA_FORMAT,
+            });
           }
         }
 

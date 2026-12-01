@@ -96,11 +96,11 @@ Options:
   -f, --format <format>  Data format (csv, json, yaml, jsonl)
   --fields <fields>      Comma-separated field names
   --mutation <name>      GraphQL mutation name
-  --no-interactive       Skip prompts, use defaults only
+  --no-interactive       Skip prompts, use defaults for values not given as flags
   -q, --quiet            Suppress output
 ```
 
-Interactive mode prompts for format, fields, and mutation name. Use `--no-interactive` with flags for CI/CD.
+In a terminal, `add` prompts for the format, fields, and mutation name that were not given as flags. Use `--no-interactive` to take the defaults instead, for CI/CD.
 
 #### Run Ingestion
 
