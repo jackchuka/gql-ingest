@@ -14,8 +14,8 @@ pnpm run build:types    # TypeScript declaration files
 pnpm run build:all      # build + types
 
 pnpm run dev            # run CLI via ts-node
-pnpm run test           # jest
-pnpm run test:watch     # jest --watch
+pnpm run test           # vitest run
+pnpm run test:watch     # vitest (watch mode)
 
 pnpm run lint           # oxlint
 pnpm run lint:fix       # oxlint --fix
@@ -56,4 +56,4 @@ pnpm run test -- -t "test name pattern"
 - **Event-driven** — GQLIngest emits typed events for real-time monitoring; listeners never block processing
 - **Cross-entity references** — Entity A captures output via `outputCapture`, Entity B uses `$ref` to look up values from A's `OutputStore`
 - **Wave execution** — Dependency resolver groups entities into waves; within a wave, entities run up to `entityConcurrency` in parallel; within an entity, rows run up to `concurrency` in parallel
-- **Tests** — Co-located `*.test.ts` files using Jest with ts-jest; heavy use of `jest.mock()` for fs and GraphQL operations
+- **Tests** — Co-located `*.test.ts` files using Vitest; heavy use of `vi.mock()` for fs and GraphQL operations

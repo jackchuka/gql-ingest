@@ -1,18 +1,19 @@
+import { beforeEach, describe, expect, it, vi, type Mocked } from "vitest";
 import fs from "fs/promises";
 import * as yaml from "js-yaml";
 import { YamlReader } from "./yaml";
 
-jest.mock("fs/promises");
-jest.mock("js-yaml");
+vi.mock("fs/promises");
+vi.mock("js-yaml");
 
 describe("YamlReader", () => {
   let reader: YamlReader;
-  const mockFs = fs as jest.Mocked<typeof fs>;
-  const mockYaml = yaml as jest.Mocked<typeof yaml>;
+  const mockFs = fs as Mocked<typeof fs>;
+  const mockYaml = yaml as Mocked<typeof yaml>;
 
   beforeEach(() => {
     reader = new YamlReader();
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe("getSupportedExtensions", () => {

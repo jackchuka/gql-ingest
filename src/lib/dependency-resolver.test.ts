@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vitest";
 import { DependencyResolver } from "./dependency-resolver";
 
 describe("DependencyResolver", () => {

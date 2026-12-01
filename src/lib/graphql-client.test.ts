@@ -1,27 +1,28 @@
+import { beforeEach, describe, expect, it, vi, type Mocked } from "vitest";
 import { GraphQLClientWrapper } from "./graphql-client";
 import { Logger } from "./logger";
+import { GraphQLClient } from "graphql-request";
 
-const mockRequest = jest.fn();
-const mockSetHeaders = jest.fn();
+const mockRequest = vi.fn();
+const mockSetHeaders = vi.fn();
 
-jest.mock("graphql-request", () => ({
-  GraphQLClient: jest.fn().mockImplementation(() => ({
-    request: mockRequest,
-    setHeaders: mockSetHeaders,
-  })),
+vi.mock("graphql-request", () => ({
+  GraphQLClient: vi.fn(function () {
+    return { request: mockRequest, setHeaders: mockSetHeaders };
+  }),
 }));
 
 describe("GraphQLClientWrapper", () => {
   let clientWrapper: GraphQLClientWrapper;
-  let mockLogger: jest.Mocked<Logger>;
+  let mockLogger: Mocked<Logger>;
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     mockLogger = {
-      debug: jest.fn(),
-      info: jest.fn(),
-      warn: jest.fn(),
-      error: jest.fn(),
+      debug: vi.fn(),
+      info: vi.fn(),
+      warn: vi.fn(),
+      error: vi.fn(),
     };
     clientWrapper = new GraphQLClientWrapper(
       "https://api.example.com/graphql",
@@ -32,7 +33,6 @@ describe("GraphQLClientWrapper", () => {
   });
 
   it("should create GraphQLClient with endpoint and default headers", () => {
-    const { GraphQLClient } = require("graphql-request");
     expect(GraphQLClient).toHaveBeenCalledWith("https://api.example.com/graphql", { headers: {} });
   });
 
@@ -40,7 +40,6 @@ describe("GraphQLClientWrapper", () => {
     const headers = { Authorization: "Bearer token123" };
     new GraphQLClientWrapper("https://api.example.com/graphql", headers);
 
-    const { GraphQLClient } = require("graphql-request");
     expect(GraphQLClient).toHaveBeenCalledWith("https://api.example.com/graphql", { headers });
   });
 

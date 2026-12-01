@@ -1,24 +1,25 @@
+import { afterEach, beforeEach, describe, expect, it, vi, type Mocked } from "vitest";
 import fs from "fs";
 import { loadConfig, getEntityConfig, getRetryConfig, DEFAULT_CONFIG } from "./config";
 import { Logger } from "./logger";
 
-jest.mock("fs");
-const mockFs = fs as jest.Mocked<typeof fs>;
+vi.mock("fs");
+const mockFs = fs as Mocked<typeof fs>;
 
 describe("Configuration", () => {
-  let mockLogger: jest.Mocked<Logger>;
+  let mockLogger: Mocked<Logger>;
 
   beforeEach(() => {
     mockLogger = {
-      debug: jest.fn(),
-      info: jest.fn(),
-      warn: jest.fn(),
-      error: jest.fn(),
+      debug: vi.fn(),
+      info: vi.fn(),
+      warn: vi.fn(),
+      error: vi.fn(),
     };
   });
 
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe("loadConfig", () => {
