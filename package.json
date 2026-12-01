@@ -47,7 +47,7 @@
     "prepublishOnly": "pnpm run build:all"
   },
   "dependencies": {
-    "@inquirer/prompts": "^8.2.0",
+    "@inquirer/prompts": "^8.8.1",
     "commander": "^15.0.0",
     "csv-parser": "^3.0.0",
     "graphql": "16.15.0",
