@@ -1,15 +1,16 @@
+import { beforeEach, describe, expect, it, vi, type Mocked } from "vitest";
 import fs from "fs/promises";
 import { JsonlReader } from "./jsonl";
 
-jest.mock("fs/promises");
+vi.mock("fs/promises");
 
 describe("JsonlReader", () => {
   let reader: JsonlReader;
-  const mockFs = fs as jest.Mocked<typeof fs>;
+  const mockFs = fs as Mocked<typeof fs>;
 
   beforeEach(() => {
     reader = new JsonlReader();
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe("getSupportedExtensions", () => {

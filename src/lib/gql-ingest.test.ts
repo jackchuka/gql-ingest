@@ -1,14 +1,25 @@
+import {
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+  type Mock,
+  type Mocked,
+  type MockedClass,
+  type MockedFunction,
+} from "vitest";
 import { GQLIngest, GQLIngestOptions } from "./gql-ingest";
 import { Logger } from "./logger";
 import { ProcessingMetrics } from "./metrics";
 
 // Mock dependencies
-jest.mock("fs");
-jest.mock("./graphql-client");
-jest.mock("./mapper");
-jest.mock("./metrics");
-jest.mock("./dependency-resolver");
-jest.mock("./config");
+vi.mock("fs");
+vi.mock("./graphql-client");
+vi.mock("./mapper");
+vi.mock("./metrics");
+vi.mock("./dependency-resolver");
+vi.mock("./config");
 
 import fs from "fs";
 import path from "path";
@@ -18,25 +29,23 @@ import { MetricsCollector } from "./metrics";
 import { DependencyResolver } from "./dependency-resolver";
 import { loadConfig, getEntityConfig, getRetryConfig } from "./config";
 
-const MockGraphQLClientWrapper = GraphQLClientWrapper as jest.MockedClass<
-  typeof GraphQLClientWrapper
->;
-const MockDataMapper = DataMapper as jest.MockedClass<typeof DataMapper>;
-const MockMetricsCollector = MetricsCollector as jest.MockedClass<typeof MetricsCollector>;
-const MockDependencyResolver = DependencyResolver as jest.MockedClass<typeof DependencyResolver>;
-const mockLoadConfig = loadConfig as jest.MockedFunction<typeof loadConfig>;
-const mockGetEntityConfig = getEntityConfig as jest.MockedFunction<typeof getEntityConfig>;
-const mockGetRetryConfig = getRetryConfig as jest.MockedFunction<typeof getRetryConfig>;
+const MockGraphQLClientWrapper = GraphQLClientWrapper as MockedClass<typeof GraphQLClientWrapper>;
+const MockDataMapper = DataMapper as MockedClass<typeof DataMapper>;
+const MockMetricsCollector = MetricsCollector as MockedClass<typeof MetricsCollector>;
+const MockDependencyResolver = DependencyResolver as MockedClass<typeof DependencyResolver>;
+const mockLoadConfig = loadConfig as MockedFunction<typeof loadConfig>;
+const mockGetEntityConfig = getEntityConfig as MockedFunction<typeof getEntityConfig>;
+const mockGetRetryConfig = getRetryConfig as MockedFunction<typeof getRetryConfig>;
 
 describe("GQLIngest", () => {
-  let mockLogger: jest.Mocked<Logger>;
-  let mockMetricsInstance: jest.Mocked<MetricsCollector>;
-  let mockMapperInstance: jest.Mocked<DataMapper>;
-  let mockClientInstance: jest.Mocked<GraphQLClientWrapper>;
-  let mockResolverInstance: jest.Mocked<DependencyResolver>;
+  let mockLogger: Mocked<Logger>;
+  let mockMetricsInstance: Mocked<MetricsCollector>;
+  let mockMapperInstance: Mocked<DataMapper>;
+  let mockClientInstance: Mocked<GraphQLClientWrapper>;
+  let mockResolverInstance: Mocked<DependencyResolver>;
 
-  let processEntityMock: jest.Mock;
-  let finishProcessingMock: jest.Mock;
+  let processEntityMock: Mock;
+  let finishProcessingMock: Mock;
 
   const defaultOptions: GQLIngestOptions = {
     endpoint: "https://api.example.com/graphql",
@@ -68,55 +77,63 @@ describe("GQLIngest", () => {
   };
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
 
     mockLogger = {
-      debug: jest.fn(),
-      info: jest.fn(),
-      warn: jest.fn(),
-      error: jest.fn(),
+      debug: vi.fn(),
+      info: vi.fn(),
+      warn: vi.fn(),
+      error: vi.fn(),
     };
 
     // Setup mock functions
-    processEntityMock = jest.fn();
-    finishProcessingMock = jest.fn();
+    processEntityMock = vi.fn();
+    finishProcessingMock = vi.fn();
 
     // Setup MetricsCollector mock
     mockMetricsInstance = {
-      startEntityProcessing: jest.fn(),
-      recordSuccess: jest.fn(),
-      recordFailure: jest.fn(),
-      finishEntityProcessing: jest.fn(),
+      startEntityProcessing: vi.fn(),
+      recordSuccess: vi.fn(),
+      recordFailure: vi.fn(),
+      finishEntityProcessing: vi.fn(),
       finishProcessing: finishProcessingMock,
-      getMetrics: jest.fn().mockReturnValue(defaultMetrics),
-      generateSummary: jest.fn().mockReturnValue("Metrics Summary"),
+      getMetrics: vi.fn().mockReturnValue(defaultMetrics),
+      generateSummary: vi.fn().mockReturnValue("Metrics Summary"),
     } as any;
 
-    MockMetricsCollector.mockImplementation(() => mockMetricsInstance);
+    MockMetricsCollector.mockImplementation(function () {
+      return mockMetricsInstance;
+    });
 
     // Setup GraphQLClientWrapper mock
     mockClientInstance = {
-      executeMutation: jest.fn(),
-      setHeaders: jest.fn(),
+      executeMutation: vi.fn(),
+      setHeaders: vi.fn(),
     } as any;
 
-    MockGraphQLClientWrapper.mockImplementation(() => mockClientInstance);
+    MockGraphQLClientWrapper.mockImplementation(function () {
+      return mockClientInstance;
+    });
 
     // Setup DataMapper mock
     mockMapperInstance = {
       processEntityWithEvents: processEntityMock,
-      getMetrics: jest.fn(),
+      getMetrics: vi.fn(),
     } as any;
 
-    MockDataMapper.mockImplementation(() => mockMapperInstance);
+    MockDataMapper.mockImplementation(function () {
+      return mockMapperInstance;
+    });
 
     // Setup DependencyResolver mock
     mockResolverInstance = {
-      resolveExecutionOrder: jest.fn().mockReturnValue([]),
-      validateDependencies: jest.fn().mockReturnValue([]),
+      resolveExecutionOrder: vi.fn().mockReturnValue([]),
+      validateDependencies: vi.fn().mockReturnValue([]),
     } as any;
 
-    MockDependencyResolver.mockImplementation(() => mockResolverInstance);
+    MockDependencyResolver.mockImplementation(function () {
+      return mockResolverInstance;
+    });
 
     // Setup config mocks
     mockLoadConfig.mockReturnValue(defaultConfig);
@@ -124,7 +141,7 @@ describe("GQLIngest", () => {
     mockGetRetryConfig.mockReturnValue(defaultConfig.retry);
 
     // Mock fs.readFileSync to return entity configs with name fields
-    const mockFs = fs as jest.Mocked<typeof fs>;
+    const mockFs = fs as Mocked<typeof fs>;
     mockFs.readFileSync.mockImplementation((filePath: any) => {
       const dir = path.basename(path.dirname(String(filePath)));
       return JSON.stringify({
