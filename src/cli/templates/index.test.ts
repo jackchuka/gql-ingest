@@ -40,6 +40,8 @@ describe("templates", () => {
   });
 
   const readConfig = () => fs.readFileSync(path.join(tmpDir, "config.yaml"), "utf-8");
+  const read = (entity: string, file: string) =>
+    fs.readFileSync(path.join(tmpDir, entity, file), "utf-8");
 
   describe("generateConfigYaml", () => {
     it("should write a config.yaml that parses as YAML with defaults applied", async () => {
@@ -120,9 +122,6 @@ describe("templates", () => {
       fields: ["id", "name"],
       mutationName: "CreateUser",
     };
-    const read = (entity: string, file: string) =>
-      fs.readFileSync(path.join(tmpDir, entity, file), "utf-8");
-
     it("should create the entity directory and its three files", async () => {
       await generateEntityFiles(tmpDir, "users", options, mockLogger);
 
