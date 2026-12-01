@@ -347,7 +347,7 @@ entityDependencies:
 
 **Performance Impact**: This configuration can process data **10-50x faster** than sequential processing, depending on your GraphQL API's capabilities.
 
-👉 **[Full Parallel Processing Guide](PARALLEL_PROCESSING.md)** - Detailed configuration options, performance tuning, and examples.
+👉 **[Full Parallel Processing Guide](docs/parallel-processing.md)** - Detailed configuration options, performance tuning, and examples.
 
 ## Retry Capabilities 🔄
 
