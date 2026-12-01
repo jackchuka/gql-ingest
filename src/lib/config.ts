@@ -1,6 +1,7 @@
 import fs from "fs";
 import * as yaml from "js-yaml";
-import { Logger, noopLogger } from "./logger";
+import type { Logger } from "./logger";
+import { noopLogger } from "./logger";
 import {
   DEFAULT_RETRY_CONFIG,
   DEFAULT_PARALLEL_CONFIG,

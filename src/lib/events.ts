@@ -1,5 +1,5 @@
-import { ProcessingMetrics, EntityMetrics } from "./metrics";
-import { DataRow } from "../readers";
+import type { ProcessingMetrics, EntityMetrics } from "./metrics";
+import type { DataRow } from "../readers";
 
 /**
  * Event types emitted by GQLIngest during processing

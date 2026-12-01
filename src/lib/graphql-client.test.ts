@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi, type Mocked } from "vitest";
 import { GraphQLClientWrapper } from "./graphql-client";
-import { Logger } from "./logger";
+import type { Logger } from "./logger";
 import { GraphQLClient } from "graphql-request";
 
 const mockRequest = vi.fn();

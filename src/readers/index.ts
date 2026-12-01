@@ -1,4 +1,5 @@
-export { DataReader, DataRow, DataReaderFactory } from "./data-reader";
+export type { DataRow } from "./data-reader";
+export { DataReader, DataReaderFactory } from "./data-reader";
 export { CsvReader } from "./csv";
 export { JsonReader } from "./json";
 export { YamlReader } from "./yaml";

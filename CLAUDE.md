@@ -13,7 +13,7 @@ pnpm run build          # esbuild bundling (CLI + library)
 pnpm run build:types    # TypeScript declaration files
 pnpm run build:all      # build + types
 
-pnpm run dev            # run CLI via ts-node
+pnpm run dev            # run CLI via tsx
 pnpm run test           # vitest run
 pnpm run test:watch     # vitest (watch mode)
 pnpm run guides         # build, then regenerate docs/guides from guides/*.test.ts

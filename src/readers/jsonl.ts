@@ -1,5 +1,6 @@
 import fs from "fs/promises";
-import { DataReader, DataRow } from "./data-reader";
+import type { DataRow } from "./data-reader";
+import { DataReader } from "./data-reader";
 
 export class JsonlReader extends DataReader {
   getSupportedExtensions(): string[] {

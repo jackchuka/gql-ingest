@@ -3,6 +3,7 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 import * as yaml from "js-yaml";
+import type { DataFormat } from "./index";
 import {
   generateConfigYaml,
   generateEntityFiles,
@@ -11,9 +12,8 @@ import {
   toPascalCase,
   validateEntityName,
   ensureDirectories,
-  DataFormat,
 } from "./index";
-import { Logger } from "../../lib/logger";
+import type { Logger } from "../../lib/logger";
 import {
   CONFIG_TEMPLATE,
   DEFAULT_PARALLEL_CONFIG,

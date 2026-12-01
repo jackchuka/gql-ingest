@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import * as yaml from "js-yaml";
-import { Logger } from "../../lib/logger";
+import type { Logger } from "../../lib/logger";
 import { CONFIG_TEMPLATE } from "../../lib/config-schema";
 
 export type DataFormat = "csv" | "json" | "yaml" | "jsonl";

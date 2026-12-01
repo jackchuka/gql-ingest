@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi, type Mocked } from "vitest";
 import fs from "fs";
 import { loadConfig, getEntityConfig, getRetryConfig, DEFAULT_CONFIG } from "./config";
-import { Logger } from "./logger";
+import type { Logger } from "./logger";
 
 vi.mock("fs");
 const mockFs = fs as Mocked<typeof fs>;

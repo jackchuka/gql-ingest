@@ -1,7 +1,9 @@
 import { GraphQLClient } from "graphql-request";
-import { MetricsCollector } from "./metrics";
-import { DEFAULT_RETRY_CONFIG, RetryConfig } from "./config";
-import { Logger, noopLogger } from "./logger";
+import type { MetricsCollector } from "./metrics";
+import type { RetryConfig } from "./config";
+import { DEFAULT_RETRY_CONFIG } from "./config";
+import type { Logger } from "./logger";
+import { noopLogger } from "./logger";
 
 export class GraphQLClientWrapper {
   private client: GraphQLClient;

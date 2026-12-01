@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import { Command } from "commander";
 import { globSync } from "tinyglobby";
 import { GQLIngest } from "../lib/gql-ingest";
@@ -19,6 +20,9 @@ function resolveEntityFiles(patterns: string[]): string[] {
   return [...new Set(files)];
 }
 
+// two levels up is the package root from both src/cli and dist/cli
+const { version }: { version: string } = createRequire(import.meta.url)("../../package.json");
+
 const program = new Command();
 
 program
@@ -26,7 +30,7 @@ program
   .description(
     "A CLI tool for ingesting data from files into a GraphQL API. Supports CSV, JSON, JSONL, and YAML file formats.",
   )
-  .version(require("../../package.json").version)
+  .version(version)
   .enablePositionalOptions();
 
 // Register scaffolding subcommands

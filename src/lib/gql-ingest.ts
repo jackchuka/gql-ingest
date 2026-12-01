@@ -1,23 +1,27 @@
 import { EventEmitter } from "events";
 import { GraphQLClientWrapper } from "./graphql-client";
-import { DataMapper, OutputStore } from "./mapper";
-import { MetricsCollector, ProcessingMetrics } from "./metrics";
+import type { OutputStore } from "./mapper";
+import { DataMapper } from "./mapper";
+import type { ProcessingMetrics } from "./metrics";
+import { MetricsCollector } from "./metrics";
 import { DependencyResolver } from "./dependency-resolver";
-import { loadConfig, getEntityConfig, getRetryConfig, Config } from "./config";
-import { Logger, noopLogger } from "./logger";
+import type { Config } from "./config";
+import { loadConfig, getEntityConfig, getRetryConfig } from "./config";
+import type { Logger } from "./logger";
+import { noopLogger } from "./logger";
 import fs from "fs";
 import path from "path";
-import { MappingConfig } from "./mapper";
-import {
+import type { MappingConfig } from "./mapper";
+import type {
   GQLIngestEventMap,
   EventOptions,
-  DEFAULT_EVENT_OPTIONS,
   StartedEventPayload,
   ProgressEventPayload,
   CancelledEventPayload,
   FinishedEventPayload,
   ErroredEventPayload,
 } from "./events";
+import { DEFAULT_EVENT_OPTIONS } from "./events";
 
 /**
  * Options for initializing GQLIngest client
@@ -140,7 +144,7 @@ export class GQLIngest extends EventEmitter<GQLIngestEventMap> {
       // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
       return this.emit(event, ...(payload as any));
     } catch (error) {
-      this.logger.error(`Error in event listener for '${String(event)}':`, error);
+      this.logger.error(`Error in event listener for '${event}':`, error);
       return false;
     }
   }

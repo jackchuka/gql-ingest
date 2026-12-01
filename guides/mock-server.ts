@@ -21,7 +21,7 @@ export async function startMockServer(
     request.setEncoding("utf8");
     request.on("data", (chunk: string) => (body += chunk));
     request.on("end", () => {
-      const { variables = {} } = JSON.parse(body) as { variables?: Record<string, unknown> };
+      const { variables = {} }: { variables?: Record<string, unknown> } = JSON.parse(body);
       const received = { headers: request.headers, variables };
       requests.push(received);
       response.setHeader("content-type", "application/json");
