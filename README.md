@@ -125,7 +125,7 @@ Options:
 # Basic usage — pass entity files as positional arguments
 gql-ingest \
   -e https://your-graphql-api.com/graphql \
-  ./examples/demo/items/entity.json
+  ./examples/demo/users/entity.json
 
 # With authentication headers
 gql-ingest \
@@ -414,11 +414,11 @@ The optional `-c` flag points to a `config.yaml` file for orchestration settings
 {
   "name": "items",
   "dataFile": "items.csv",
-  "dataFormat": "csv",
   "graphqlFile": "items.graphql",
   "mapping": {
     "name": "item_name",
-    "sku": "item_sku"
+    "sku": "item_sku",
+    "createdBy": { "$ref": "users", "key": "$.owner_name", "field": "id" }
   }
 }
 ```
@@ -426,16 +426,16 @@ The optional `-c` flag points to a `config.yaml` file for orchestration settings
 **examples/demo/items/items.csv**:
 
 ```csv
-item_name,item_sku
-Item1,item-1-sku
-Item2,item-2-sku
+item_name,item_sku,owner_name
+Notebook,notebook-1,Ada
+Compiler,compiler-1,Grace
 ```
 
 **examples/demo/items/items.graphql**:
 
 ```graphql
-mutation CreateItem($name: String!, $sku: String!) {
-  createItem(input: { name: $name, sku: $sku }) {
+mutation CreateItem($name: String!, $sku: String!, $createdBy: ID!) {
+  createItem(input: { name: $name, sku: $sku, createdBy: $createdBy }) {
     id
     name
     sku
@@ -443,7 +443,9 @@ mutation CreateItem($name: String!, $sku: String!) {
 }
 ```
 
-**examples/demo/config.yaml** _(Optional - for parallel processing and retry configuration)_:
+`createdBy` is the id of a user created by `examples/demo/users`; see [Cross-Entity References](#cross-entity-references).
+
+**config.yaml** _(Optional - for parallel processing, retry and dependency configuration)_:
 
 ```yaml
 # Parallel processing configuration

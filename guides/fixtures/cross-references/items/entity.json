@@ -1,9 +1,0 @@
-{
-  "name": "items",
-  "dataFile": "items.csv",
-  "graphqlFile": "items.graphql",
-  "mapping": {
-    "name": "item_name",
-    "createdBy": { "$ref": "users", "key": "$.owner_name", "field": "id" }
-  }
-}

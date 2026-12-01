@@ -1,5 +1,5 @@
-mutation CreateItem($name: String!, $sku: String!) {
-  createItem(input: { name: $name, sku: $sku }) {
+mutation CreateItem($name: String!, $sku: String!, $createdBy: ID!) {
+  createItem(input: { name: $name, sku: $sku, createdBy: $createdBy }) {
     id
     name
     sku

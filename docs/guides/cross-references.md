@@ -32,6 +32,7 @@ An item belongs to a user, but a user's id only exists once the API has created 
      "graphqlFile": "items.graphql",
      "mapping": {
        "name": "item_name",
+       "sku": "item_sku",
        "createdBy": { "$ref": "users", "key": "$.owner_name", "field": "id" }
      }
    }
@@ -39,17 +40,24 @@ An item belongs to a user, but a user's id only exists once the API has created 
 
    ```console
    $ cat items/items.csv
-   item_name,owner_name
-   Notebook,Ada
-   Compiler,Grace
+   item_name,item_sku,owner_name
+   Notebook,notebook-1,Ada
+   Compiler,compiler-1,Grace
    ```
 
-3. In `config.yaml`, make items wait for users.
+3. In `config.yaml`, make items wait for users. The same file holds retry and parallelism settings.
 
    ```console
    $ cat config.yaml
+   # Items reference the ids of created users, so users are processed first
    entityDependencies:
      items: ["users"]
+
+   # Retry failed requests with a growing delay
+   retry:
+     maxAttempts: 3
+     baseDelay: 1000
+     exponentialBackoff: true
    ```
 
 4. Ingest both entities. Pass the headers your API needs with `-h`.
@@ -67,9 +75,13 @@ An item belongs to a user, but a user's id only exists once the API has created 
    📊 Progress: 2/2 (100.0%) ✓
    Wave 2: Processing entities [items]
    Processing entity: items
-   ✓ GraphQL request completed in 12ms { createItem: { id: 'item-notebook' } }
+   ✓ GraphQL request completed in 12ms {
+     createItem: { id: 'item-notebook-1', name: 'Notebook', sku: 'notebook-1' }
+   }
    📊 Progress: 1/2 (50.0%) ✓
-   ✓ GraphQL request completed in 12ms { createItem: { id: 'item-compiler' } }
+   ✓ GraphQL request completed in 12ms {
+     createItem: { id: 'item-compiler-1', name: 'Compiler', sku: 'compiler-1' }
+   }
    📊 Progress: 2/2 (100.0%) ✓
 
    📊 Processing Summary:

@@ -1,3 +1,3 @@
-item_name,item_sku
-Item1,item-1-sku
-Item2,item-2-sku
+item_name,item_sku,owner_name
+Notebook,notebook-1,Ada
+Compiler,compiler-1,Grace

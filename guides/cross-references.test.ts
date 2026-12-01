@@ -4,7 +4,7 @@ import { afterAll, beforeAll } from "vitest";
 import { expect, guidePage, test } from "@tailor-platform/e2g/vitest";
 import { ENDPOINT, startMockServer, type MockServer } from "./mock-server.ts";
 
-const FIXTURES = fileURLToPath(new URL("fixtures/cross-references", import.meta.url));
+const DEMO = fileURLToPath(new URL("../examples/demo", import.meta.url));
 const USER_IDS: Record<string, string> = { Ada: "user-1", Grace: "user-2" };
 
 const page = guidePage("cross-references", {
@@ -18,7 +18,13 @@ beforeAll(async () => {
   server = await startMockServer(({ variables }) =>
     "email" in variables
       ? { createUser: { id: USER_IDS[String(variables.name)] } }
-      : { createItem: { id: `item-${String(variables.name).toLowerCase()}` } },
+      : {
+          createItem: {
+            id: `item-${String(variables.sku)}`,
+            name: variables.name,
+            sku: variables.sku,
+          },
+        },
   );
 });
 
@@ -29,7 +35,7 @@ afterAll(async () => {
 test("reference another entity", page, async ({ guide, terminal }) => {
   const { cwd } = terminal.options;
   if (!cwd) throw new Error("the guide terminal has no working directory");
-  cpSync(FIXTURES, cwd, { recursive: true });
+  cpSync(DEMO, cwd, { recursive: true });
 
   await guide.say(
     "An item belongs to a user, but a user's id only exists once the API has created the user. `outputCapture` keeps the id from each response, and `$ref` reads it when a later entity needs it.",
@@ -50,9 +56,12 @@ test("reference another entity", page, async ({ guide, terminal }) => {
     },
   );
 
-  await guide.step("In `config.yaml`, make items wait for users.", async () => {
-    await guide.command(await terminal.run("cat config.yaml"));
-  });
+  await guide.step(
+    "In `config.yaml`, make items wait for users. The same file holds retry and parallelism settings.",
+    async () => {
+      await guide.command(await terminal.run("cat config.yaml"));
+    },
+  );
 
   await guide.step("Ingest both entities. Pass the headers your API needs with `-h`.", async () => {
     const result = await terminal.run(
@@ -63,8 +72,8 @@ test("reference another entity", page, async ({ guide, terminal }) => {
 
     const items = server.requests.filter(({ variables }) => "createdBy" in variables);
     expect(items.map(({ variables }) => variables)).toEqual([
-      { name: "Notebook", createdBy: "user-1" },
-      { name: "Compiler", createdBy: "user-2" },
+      { name: "Notebook", sku: "notebook-1", createdBy: "user-1" },
+      { name: "Compiler", sku: "compiler-1", createdBy: "user-2" },
     ]);
     expect(
       server.requests.every(({ headers }) => headers.authorization === "Bearer YOUR_TOKEN"),
