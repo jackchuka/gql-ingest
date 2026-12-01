@@ -1,6 +1,7 @@
 import fs from "fs/promises";
 import * as yaml from "js-yaml";
-import { DataReader, DataRow } from "./data-reader";
+import type { DataRow } from "./data-reader";
+import { DataReader } from "./data-reader";
 
 export class YamlReader extends DataReader {
   getSupportedExtensions(): string[] {

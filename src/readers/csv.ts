@@ -1,6 +1,7 @@
 import fs from "fs";
 import csv from "csv-parser";
-import { DataReader, DataRow } from "./data-reader";
+import type { DataRow } from "./data-reader";
+import { DataReader } from "./data-reader";
 
 export class CsvReader extends DataReader {
   getSupportedExtensions(): string[] {

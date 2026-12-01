@@ -55,6 +55,8 @@ gql-ingest add users -p ./my-project -f json --fields "id,name,email"
 gql-ingest -e https://your-api.com/graphql ./my-project/users/entity.json
 ```
 
+See the [quick start guide](docs/guides/quick-start.md) for each command with its output. It is generated from a test that runs them, so it matches the current CLI.
+
 ## Usage
 
 ### CLI Commands
@@ -123,7 +125,7 @@ Options:
 # Basic usage — pass entity files as positional arguments
 gql-ingest \
   -e https://your-graphql-api.com/graphql \
-  ./examples/demo/items/entity.json
+  ./examples/demo/users/entity.json
 
 # With authentication headers
 gql-ingest \
@@ -345,7 +347,7 @@ entityDependencies:
 
 **Performance Impact**: This configuration can process data **10-50x faster** than sequential processing, depending on your GraphQL API's capabilities.
 
-👉 **[Full Parallel Processing Guide](PARALLEL_PROCESSING.md)** - Detailed configuration options, performance tuning, and examples.
+👉 **[Full Parallel Processing Guide](docs/parallel-processing.md)** - Detailed configuration options, performance tuning, and examples.
 
 ## Retry Capabilities 🔄
 
@@ -412,11 +414,11 @@ The optional `-c` flag points to a `config.yaml` file for orchestration settings
 {
   "name": "items",
   "dataFile": "items.csv",
-  "dataFormat": "csv",
   "graphqlFile": "items.graphql",
   "mapping": {
     "name": "item_name",
-    "sku": "item_sku"
+    "sku": "item_sku",
+    "createdBy": { "$ref": "users", "key": "$.owner_name", "field": "id" }
   }
 }
 ```
@@ -424,16 +426,16 @@ The optional `-c` flag points to a `config.yaml` file for orchestration settings
 **examples/demo/items/items.csv**:
 
 ```csv
-item_name,item_sku
-Item1,item-1-sku
-Item2,item-2-sku
+item_name,item_sku,owner_name
+Notebook,notebook-1,Ada
+Compiler,compiler-1,Grace
 ```
 
 **examples/demo/items/items.graphql**:
 
 ```graphql
-mutation CreateItem($name: String!, $sku: String!) {
-  createItem(input: { name: $name, sku: $sku }) {
+mutation CreateItem($name: String!, $sku: String!, $createdBy: ID!) {
+  createItem(input: { name: $name, sku: $sku, createdBy: $createdBy }) {
     id
     name
     sku
@@ -441,7 +443,9 @@ mutation CreateItem($name: String!, $sku: String!) {
 }
 ```
 
-**examples/demo/config.yaml** _(Optional - for parallel processing and retry configuration)_:
+`createdBy` is the id of a user created by `examples/demo/users`; see [Cross-Entity References](#cross-entity-references).
+
+**config.yaml** _(Optional - for parallel processing, retry and dependency configuration)_:
 
 ```yaml
 # Parallel processing configuration
@@ -623,6 +627,8 @@ The referenced entity must be processed first. Entity files are processed in the
 entityDependencies:
   items: ["users"]
 ```
+
+The [cross-references guide](docs/guides/cross-references.md) runs this setup end to end and shows its output.
 
 ### YAML Format
 

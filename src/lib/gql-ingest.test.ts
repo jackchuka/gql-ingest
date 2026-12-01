@@ -9,9 +9,10 @@ import {
   type MockedClass,
   type MockedFunction,
 } from "vitest";
-import { GQLIngest, GQLIngestOptions } from "./gql-ingest";
-import { Logger } from "./logger";
-import { ProcessingMetrics } from "./metrics";
+import type { GQLIngestOptions } from "./gql-ingest";
+import { GQLIngest } from "./gql-ingest";
+import type { Logger } from "./logger";
+import type { ProcessingMetrics } from "./metrics";
 
 // Mock dependencies
 vi.mock("fs");

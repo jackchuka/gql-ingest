@@ -30,11 +30,8 @@ export { DependencyResolver } from "./lib/dependency-resolver";
 export { MetricsCollector } from "./lib/metrics";
 
 // Configuration interfaces
+export type { ParallelProcessingConfig, RetryConfig, EntityConfig, Config } from "./lib/config";
 export {
-  ParallelProcessingConfig,
-  RetryConfig,
-  EntityConfig,
-  Config,
   DEFAULT_RETRY_CONFIG,
   DEFAULT_PARALLEL_CONFIG,
   DEFAULT_CONFIG,
@@ -44,9 +41,9 @@ export {
 } from "./lib/config";
 
 // Data reader components
+export type { DataRow } from "./readers";
 export {
   DataReader,
-  DataRow,
   DataReaderFactory,
   CsvReader,
   JsonReader,

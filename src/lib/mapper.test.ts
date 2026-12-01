@@ -1,20 +1,21 @@
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock, type Mocked } from "vitest";
 import fs from "fs";
 import path from "path";
-import { DataMapper, OutputStore } from "./mapper";
-import { GraphQLClientWrapper } from "./graphql-client";
-import { MetricsCollector } from "./metrics";
-import { Logger } from "./logger";
+import type { OutputStore } from "./mapper";
+import { DataMapper } from "./mapper";
+import type { GraphQLClientWrapper } from "./graphql-client";
+import type { MetricsCollector } from "./metrics";
+import type { Logger } from "./logger";
 import { DataReaderFactory } from "../readers";
+
+const { readFile } = vi.hoisted(() => ({ readFile: vi.fn() }));
 
 vi.mock("fs");
 vi.mock("../readers", async () => ({
   ...(await vi.importActual<typeof import("../readers")>("../readers")),
   readCsvFile: vi.fn(),
   DataReaderFactory: {
-    getReader: vi.fn().mockReturnValue({
-      readFile: vi.fn(),
-    }),
+    getReader: vi.fn().mockReturnValue({ readFile }),
   },
 }));
 
@@ -99,7 +100,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockCsvData);
+      readFile.mockResolvedValue(mockCsvData);
 
       executeMutation.mockResolvedValue({
         createUser: { id: "123" },
@@ -157,7 +158,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockCsvData);
+      readFile.mockResolvedValue(mockCsvData);
 
       executeMutation.mockRejectedValue(new Error("GraphQL error"));
 
@@ -198,7 +199,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockCsvData);
+      readFile.mockResolvedValue(mockCsvData);
 
       executeMutation.mockResolvedValue({
         createProduct: { id: "456" },
@@ -239,7 +240,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockCsvData);
+      readFile.mockResolvedValue(mockCsvData);
 
       executeMutation.mockResolvedValue({
         createUser: { id: "789" },
@@ -274,7 +275,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockCsvData);
+      readFile.mockResolvedValue(mockCsvData);
 
       executeMutation.mockResolvedValue({
         createUser: { id: "123" },
@@ -305,7 +306,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockCsvData);
+      readFile.mockResolvedValue(mockCsvData);
 
       executeMutation.mockRejectedValue(new Error("GraphQL error"));
 
@@ -343,7 +344,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockData);
+      readFile.mockResolvedValue(mockData);
 
       executeMutation.mockResolvedValue({ createBP: { id: "bp-1" } });
 
@@ -391,7 +392,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockData);
+      readFile.mockResolvedValue(mockData);
 
       // outputStore with Company but without the key "NonExistent Corp"
       const outputStore: OutputStore = new Map();
@@ -440,7 +441,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockData);
+      readFile.mockResolvedValue(mockData);
 
       executeMutation
         .mockResolvedValueOnce({ createCompany: { id: "uuid-acme" } })
@@ -487,7 +488,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(companyConfig))
         .mockReturnValueOnce(companyMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(companyData);
+      readFile.mockResolvedValue(companyData);
 
       executeMutation.mockResolvedValueOnce({ createCompany: { id: "uuid-acme" } });
 
@@ -519,7 +520,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(bpConfig))
         .mockReturnValueOnce(bpMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(bpData);
+      readFile.mockResolvedValue(bpData);
 
       executeMutation.mockResolvedValueOnce({ createBP: { id: "bp-1" } });
 
@@ -572,7 +573,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockData);
+      readFile.mockResolvedValue(mockData);
 
       executeMutation.mockResolvedValue({ createOrder: { id: "order-1" } });
 
@@ -630,7 +631,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockData);
+      readFile.mockResolvedValue(mockData);
 
       executeMutation.mockResolvedValue({ createProduct: { id: "prod-1" } });
 
@@ -679,7 +680,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockData);
+      readFile.mockResolvedValue(mockData);
 
       executeMutation.mockResolvedValue({ createOrder: { id: "order-1" } });
 
@@ -748,7 +749,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockCsvData);
+      readFile.mockResolvedValue(mockCsvData);
 
       executeMutation.mockResolvedValue({
         createProduct: { id: "123" },
@@ -801,7 +802,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockCsvData);
+      readFile.mockResolvedValue(mockCsvData);
 
       executeMutation.mockResolvedValue({
         createProduct: { id: "123" },
@@ -862,7 +863,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockCsvData);
+      readFile.mockResolvedValue(mockCsvData);
 
       executeMutation.mockResolvedValue({
         createProduct: { id: "123" },
@@ -922,7 +923,7 @@ describe("DataMapper", () => {
         .mockReturnValueOnce(JSON.stringify(mockConfig))
         .mockReturnValueOnce(mockMutation);
 
-      DataReaderFactory.getReader().readFile.mockResolvedValue(mockCsvData);
+      readFile.mockResolvedValue(mockCsvData);
 
       executeMutation.mockResolvedValue({
         createProduct: { id: "123" },

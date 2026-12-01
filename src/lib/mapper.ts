@@ -1,12 +1,15 @@
 import fs from "fs";
 import path from "path";
-import { parse, DocumentNode, VariableDefinitionNode, Kind } from "graphql";
-import { DataReaderFactory, DataRow } from "../readers";
-import { GraphQLClientWrapper } from "./graphql-client";
+import type { DocumentNode, VariableDefinitionNode } from "graphql";
+import { parse, Kind } from "graphql";
+import type { DataRow } from "../readers";
+import { DataReaderFactory } from "../readers";
+import type { GraphQLClientWrapper } from "./graphql-client";
 import { MetricsCollector } from "./metrics";
-import { ParallelProcessingConfig, RetryConfig } from "./config";
-import { Logger, noopLogger } from "./logger";
-import {
+import type { ParallelProcessingConfig, RetryConfig } from "./config";
+import type { Logger } from "./logger";
+import { noopLogger } from "./logger";
+import type {
   EntityStartEventPayload,
   EntityCompleteEventPayload,
   RowSuccessEventPayload,

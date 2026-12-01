@@ -1,12 +1,12 @@
-import { Command } from "commander";
+import type { Command } from "commander";
 import path from "path";
 import { select } from "@inquirer/prompts";
 import { createConsoleLogger, noopLogger } from "../../lib/logger";
+import type { DataFormat } from "../templates";
 import {
   generateExampleEntity,
   generateConfigYaml,
   ensureDirectories,
-  DataFormat,
   isDataFormat,
   DATA_FORMAT_CHOICES,
   DEFAULT_DATA_FORMAT,

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "pages": [
+    "guides/cross-references.md",
+    "guides/quick-start.md"
+  ],
+  "shots": [
+    "assets/guides/quick-start/add-mutation.svg",
+    "assets/guides/quick-start/init-format.svg"
+  ]
+}

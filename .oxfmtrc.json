@@ -1,4 +1,4 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "ignorePatterns": ["src/gen/**"]
+  "ignorePatterns": ["src/gen/**", "docs/.guides.json", "docs/guides/**", "docs/assets/guides/**"]
 }

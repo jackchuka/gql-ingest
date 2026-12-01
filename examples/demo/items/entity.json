@@ -4,6 +4,7 @@
   "graphqlFile": "items.graphql",
   "mapping": {
     "name": "item_name",
-    "sku": "item_sku"
+    "sku": "item_sku",
+    "createdBy": { "$ref": "users", "key": "$.owner_name", "field": "id" }
   }
 }
