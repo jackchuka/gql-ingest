@@ -38,3 +38,9 @@ jobs:
 
       - name: Test
         run: pnpm test
+
+      - name: Guides
+        run: pnpm run guides
+
+      - name: Check guides are up to date
+        run: test -z "$(git status --porcelain docs)" || (git status --porcelain docs && git diff docs && exit 1)

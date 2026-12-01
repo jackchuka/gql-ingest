@@ -55,6 +55,8 @@ gql-ingest add users -p ./my-project -f json --fields "id,name,email"
 gql-ingest -e https://your-api.com/graphql ./my-project/users/entity.json
 ```
 
+See the [quick start guide](docs/guides/quick-start.md) for each command with its output. It is generated from a test that runs them, so it matches the current CLI.
+
 ## Usage
 
 ### CLI Commands
