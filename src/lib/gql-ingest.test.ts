@@ -290,6 +290,9 @@ describe("GQLIngest", () => {
 
       // Entity-level errors are caught per-entity, so this still succeeds
       expect(result.success).toBe(true);
+      expect(result.errors).toEqual([
+        "Could not process /path/users/entity.json: Unexpected error",
+      ]);
       expect(mockLogger.warn).toHaveBeenCalledWith(
         expect.stringContaining("Warning: Could not process"),
       );

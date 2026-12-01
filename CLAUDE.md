@@ -53,7 +53,7 @@ pnpm run test -- -t "test name pattern"
 
 ## Key Patterns
 
-- **ES Modules** — `"type": "module"` throughout, ES2020 target, bundler module resolution
+- **ES Modules** — `"type": "module"` throughout, ES2022 target, bundler module resolution
 - **Event-driven** — GQLIngest emits typed events for real-time monitoring; listeners never block processing
 - **Cross-entity references** — Entity A captures output via `outputCapture`, Entity B uses `$ref` to look up values from A's `OutputStore`
 - **Wave execution** — Dependency resolver groups entities into waves; within a wave, entities run up to `entityConcurrency` in parallel; within an entity, rows run up to `concurrency` in parallel

@@ -86,7 +86,7 @@ export class GraphQLClientWrapper {
         // Calculate delay
         const delay = this.calculateDelay(attempt, config);
         this.logger.debug(
-          `⏳ GraphQL request failed (attempt ${attempt + 1}/${config.maxAttempts}), retrying in ${delay}ms...`,
+          `⏳ GraphQL request failed (attempt ${attempt + 1}/${config.maxAttempts}), retrying in ${Math.round(delay)}ms...`,
         );
 
         // Wait before retry (interruptible by abort signal)
