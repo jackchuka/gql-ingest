@@ -93,6 +93,7 @@ export class GQLIngest extends EventEmitter<GQLIngestEventMap> {
   private currentWave = 0;
   private totalWaves = 0;
   private entitiesCompleted = 0;
+  private entityErrors: string[] = [];
   private totalEntities = 0;
   private currentEntity: string | undefined;
 
@@ -249,6 +250,7 @@ export class GQLIngest extends EventEmitter<GQLIngestEventMap> {
     this.isProcessing = true;
     this.startTime = Date.now();
     this.entitiesCompleted = 0;
+    this.entityErrors = [];
     this.currentWave = 0;
     this.currentEntity = undefined;
 
@@ -382,9 +384,11 @@ export class GQLIngest extends EventEmitter<GQLIngestEventMap> {
       };
       this.safeEmit("finished", finishedPayload);
 
+      // the run completed; entities that could not be processed are reported, not thrown
       return {
         metrics: finalMetrics,
         success: true,
+        ...(this.entityErrors.length > 0 && { errors: [...this.entityErrors] }),
       };
     } catch (error) {
       this.stopProgressInterval();
@@ -558,6 +562,7 @@ export class GQLIngest extends EventEmitter<GQLIngestEventMap> {
             } catch (error) {
               const message = error instanceof Error ? error.message : String(error);
               logger.warn(`Warning: Could not process ${configPath}: ${message}`);
+              this.entityErrors.push(`Could not process ${configPath}: ${message}`);
             }
           }
         });

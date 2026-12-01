@@ -402,6 +402,8 @@ Pass only the entity files you want to process as positional arguments:
 
 ## Configuration
 
+The command exits with code 1 when a row or an entity fails, so scripts and CI jobs stop on a failed run. The [troubleshooting guide](docs/guides/troubleshooting.md) shows what each failure prints and how to fix it.
+
 Each entity is defined by an `entity.json` file colocated with its data and GraphQL mutation files. The entity name comes from the `name` field inside the file, not from the filename or directory name. Paths in the entity file resolve relative to the entity file's directory.
 
 The optional `-c` flag points to a `config.yaml` file for orchestration settings (retry, parallelism, dependencies).

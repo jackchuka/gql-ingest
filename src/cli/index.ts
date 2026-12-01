@@ -2,7 +2,8 @@ import { createRequire } from "node:module";
 import { Command } from "commander";
 import { globSync } from "tinyglobby";
 import { GQLIngest } from "../lib/gql-ingest";
-import { createConsoleLogger, noopLogger } from "../lib/logger";
+import { noopLogger } from "../lib/logger";
+import { createCliLogger } from "./logger";
 import { registerInitCommand } from "./commands/init";
 import { registerAddCommand } from "./commands/add";
 
@@ -22,6 +23,16 @@ function resolveEntityFiles(patterns: string[]): string[] {
 
 // two levels up is the package root from both src/cli and dist/cli
 const { version }: { version: string } = createRequire(import.meta.url)("../../package.json");
+
+function parseHeaders(json: string): Record<string, string> | undefined {
+  try {
+    const parsed: unknown = JSON.parse(json);
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return undefined;
+    return Object.fromEntries(Object.entries(parsed).map(([key, value]) => [key, String(value)]));
+  } catch {
+    return undefined;
+  }
+}
 
 const program = new Command();
 
@@ -61,7 +72,7 @@ program
       return;
     }
 
-    const logger = options.quiet ? noopLogger : createConsoleLogger();
+    const logger = options.quiet ? noopLogger : createCliLogger();
 
     try {
       const entityFiles = resolveEntityFiles(entityFilePatterns);
@@ -70,9 +81,15 @@ program
         process.exit(1);
       }
 
-      logger.info("Starting seed data generation...");
+      const headers = options.headers ? parseHeaders(options.headers) : {};
+      if (headers === undefined) {
+        logger.error(
+          `Invalid --headers: expected a JSON object such as '{"Authorization": "Bearer TOKEN"}'`,
+        );
+        process.exit(1);
+      }
 
-      const headers = options.headers ? JSON.parse(options.headers) : {};
+      logger.info("Starting seed data generation...");
 
       const client = new GQLIngest({
         endpoint: options.endpoint,
@@ -92,7 +109,10 @@ program
 
       logger.info(client.getMetricsSummary());
 
-      if (!result.success) {
+      // a run that completed with failed rows or entities is still a failed command
+      const failed =
+        !result.success || result.metrics.failedOperations > 0 || (result.errors?.length ?? 0) > 0;
+      if (failed) {
         process.exit(1);
       }
     } catch (error) {

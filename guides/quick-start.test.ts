@@ -10,7 +10,7 @@ const page = guidePage("quick-start", {
 let server: MockServer;
 
 beforeAll(async () => {
-  server = await startMockServer(() => ({ createUsers: { id: "1" } }));
+  server = await startMockServer(() => ({ data: { createUsers: { id: "1" } } }));
 });
 
 afterAll(async () => {

@@ -5,15 +5,19 @@ export interface MockRequest {
   variables: Record<string, unknown>;
 }
 
+export type MockResponse =
+  | { data: Record<string, unknown> }
+  | { data: null; errors: { message: string }[] };
+
 export interface MockServer {
   url: string;
   requests: MockRequest[];
   close(): Promise<void>;
 }
 
-/** A GraphQL endpoint that answers each request with `respond`'s data and keeps what it received. */
+/** A GraphQL endpoint that answers each request with what `respond` returns and keeps what it received. */
 export async function startMockServer(
-  respond: (request: MockRequest) => Record<string, unknown>,
+  respond: (request: MockRequest) => MockResponse,
 ): Promise<MockServer> {
   const requests: MockRequest[] = [];
   const server = createServer((request, response) => {
@@ -25,7 +29,7 @@ export async function startMockServer(
       const received = { headers: request.headers, variables };
       requests.push(received);
       response.setHeader("content-type", "application/json");
-      response.end(JSON.stringify({ data: respond(received) }));
+      response.end(JSON.stringify(respond(received)));
     });
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));

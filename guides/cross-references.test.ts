@@ -15,17 +15,18 @@ const page = guidePage("cross-references", {
 let server: MockServer;
 
 beforeAll(async () => {
-  server = await startMockServer(({ variables }) =>
-    "email" in variables
-      ? { createUser: { id: USER_IDS[String(variables.name)] } }
-      : {
-          createItem: {
-            id: `item-${String(variables.sku)}`,
-            name: variables.name,
-            sku: variables.sku,
+  server = await startMockServer(({ variables }) => ({
+    data:
+      "email" in variables
+        ? { createUser: { id: USER_IDS[String(variables.name)] } }
+        : {
+            createItem: {
+              id: `item-${String(variables.sku)}`,
+              name: variables.name,
+              sku: variables.sku,
+            },
           },
-        },
-  );
+  }));
 });
 
 afterAll(async () => {
