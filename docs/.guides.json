@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "pages": [
     "guides/cross-references.md",
     "guides/quick-start.md",
@@ -8,5 +8,16 @@
   "shots": [
     "assets/guides/quick-start/add-mutation.svg",
     "assets/guides/quick-start/init-format.svg"
-  ]
+  ],
+  "tests": {
+    "guides/cross-references.md": [
+      "guides/cross-references.test.ts > reference another entity"
+    ],
+    "guides/quick-start.md": [
+      "guides/quick-start.test.ts > quick start"
+    ],
+    "guides/troubleshooting.md": [
+      "guides/troubleshooting.test.ts > troubleshooting"
+    ]
+  }
 }
