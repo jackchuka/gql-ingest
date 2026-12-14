@@ -37,8 +37,8 @@ importers:
         specifier: 1.2.0-beta.18
         version: 1.2.0-beta.18
       '@tailor-platform/e2g':
-        specifier: ^0.4.0
-        version: 0.4.0(@lydell/node-pty@1.2.0-beta.18)(vitest@5.1.2(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)))
+        specifier: ^0.5.0
+        version: 0.5.0(@lydell/node-pty@1.2.0-beta.18)(vitest@5.1.2(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)))
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
@@ -785,11 +785,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@rolldown/pluginutils@1.1.1':
-    resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
+  '@rolldown/pluginutils@1.1.2':
+    resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
-  '@tailor-platform/e2g@0.4.0':
-    resolution: {integrity: sha512-u9lZ3TZZY63B9TuxqrLWUYqdmao0Zx44OzDUEqyi7Ag4KcMWQym8G5ax89ISDKko1YxSvg49lsPoawULDUOuAw==}
+  '@tailor-platform/e2g@0.5.0':
+    resolution: {integrity: sha512-RnarUvzcrpmUTzGS22QliV1r4LJFZx2a0r5zvzpVkSYn1sChSENWIXl/HBFPXDd5YlynVMEBOk1/cu9LtFWTaA==}
     engines: {node: '>=22'}
     peerDependencies:
       '@lydell/node-pty': '>=1.2.0-beta.18'
@@ -1752,9 +1752,9 @@ snapshots:
   '@rolldown/binding-win32-x64-msvc@1.3.4':
     optional: true
 
-  '@rolldown/pluginutils@1.1.1': {}
+  '@rolldown/pluginutils@1.1.2': {}
 
-  '@tailor-platform/e2g@0.4.0(@lydell/node-pty@1.2.0-beta.18)(vitest@5.1.2(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)))':
+  '@tailor-platform/e2g@0.5.0(@lydell/node-pty@1.2.0-beta.18)(vitest@5.1.2(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)))':
     dependencies:
       '@xterm/headless': 6.0.0
       pngjs: 7.0.0
@@ -2068,7 +2068,7 @@ snapshots:
   rolldown@1.3.4:
     dependencies:
       '@oxc-project/types': 0.160.0
-      '@rolldown/pluginutils': 1.1.1
+      '@rolldown/pluginutils': 1.1.2
     optionalDependencies:
       '@rolldown/binding-android-arm-eabi': 1.3.4
       '@rolldown/binding-android-arm64': 1.3.4
