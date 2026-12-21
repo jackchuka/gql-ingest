@@ -63,7 +63,7 @@
     "esbuild": "^0.28.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
+    "oxlint-tsgolint": "^7.1.2000",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
