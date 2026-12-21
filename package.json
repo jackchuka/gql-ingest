@@ -57,7 +57,7 @@
     "zod": "^4.3.5"
   },
   "devDependencies": {
-    "@lydell/node-pty": "1.2.0-beta.18",
+    "@lydell/node-pty": "1.2.0-beta.19",
     "@tailor-platform/e2g": "^0.5.0",
     "@types/node": "^22.20.8",
     "esbuild": "^0.28.0",
