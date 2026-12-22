@@ -63,10 +63,7 @@ class DataIngestionService {
   private client: GQLIngest;
   private readonly defaultOptions: IngestOptions;
 
-  constructor(
-    endpoint: string,
-    private readonly apiKey: string,
-  ) {
+  constructor(endpoint: string, apiKey: string) {
     this.client = new GQLIngest({
       endpoint,
       headers: {

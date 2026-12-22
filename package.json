@@ -62,7 +62,7 @@
     "@types/node": "^22.20.8",
     "esbuild": "^0.28.0",
     "oxfmt": "^0.83.0",
-    "oxlint": "^1.97.0",
+    "oxlint": "^1.98.0",
     "oxlint-tsgolint": "^7.1.2000",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
