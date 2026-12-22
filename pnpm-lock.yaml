@@ -38,7 +38,7 @@ importers:
         version: 1.2.0-beta.19
       '@tailor-platform/e2g':
         specifier: ^0.5.0
-        version: 0.5.0(@lydell/node-pty@1.2.0-beta.19)(vitest@5.1.2(@types/node@22.20.8)(vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.15)))
+        version: 0.5.0(@lydell/node-pty@1.2.0-beta.19)(vitest@5.1.2(@types/node@22.20.8)(vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16)))
       '@types/node':
         specifier: ^22.20.8
         version: 22.20.8
@@ -55,14 +55,14 @@ importers:
         specifier: ^7.1.2000
         version: 7.1.2000
       tsx:
-        specifier: ^4.23.15
-        version: 4.23.15
+        specifier: ^4.23.16
+        version: 4.23.16
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.8)(vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@22.20.8)(vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16))
 
 packages:
 
@@ -1217,8 +1217,8 @@ packages:
     resolution: {integrity: sha512-jBrmx4lYmaC9k/mgPbylxs7kBUxHtD8256up+HjLaDFfXScKJQyil+SWXSvhAtT7XHo+yTVlpB81PGmHP8oLSQ==}
     engines: {node: ^20.0.0 || >=22.0.0}
 
-  tsx@4.23.15:
-    resolution: {integrity: sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==}
+  tsx@4.23.16:
+    resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -1747,13 +1747,13 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
-  '@tailor-platform/e2g@0.5.0(@lydell/node-pty@1.2.0-beta.19)(vitest@5.1.2(@types/node@22.20.8)(vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.15)))':
+  '@tailor-platform/e2g@0.5.0(@lydell/node-pty@1.2.0-beta.19)(vitest@5.1.2(@types/node@22.20.8)(vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16)))':
     dependencies:
       '@xterm/headless': 6.0.0
       pngjs: 7.0.0
     optionalDependencies:
       '@lydell/node-pty': 1.2.0-beta.19
-      vitest: 5.1.2(@types/node@22.20.8)(vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.15))
+      vitest: 5.1.2(@types/node@22.20.8)(vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16))
 
   '@types/chai@5.2.3':
     dependencies:
@@ -1831,14 +1831,14 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
-  '@vitest/mocker@5.1.2(vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.15))':
+  '@vitest/mocker@5.1.2(vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16)
 
   '@vitest/spy@5.1.2': {}
 
@@ -2094,7 +2094,7 @@ snapshots:
 
   tinypool@2.2.0: {}
 
-  tsx@4.23.15:
+  tsx@4.23.16:
     dependencies:
       esbuild: 0.28.2
     optionalDependencies:
@@ -2126,7 +2126,7 @@ snapshots:
 
   undici-types@6.21.0: {}
 
-  vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.15):
+  vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -2138,12 +2138,12 @@ snapshots:
       esbuild: 0.28.2
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
-      tsx: 4.23.15
+      tsx: 4.23.16
 
-  vitest@5.1.2(@types/node@22.20.8)(vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.15)):
+  vitest@5.1.2(@types/node@22.20.8)(vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.15))
+      '@vitest/mocker': 5.1.2(vite@8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -2154,7 +2154,7 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.4.0
       tinyglobby: 0.2.17
-      vite: 8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.0(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 22.20.8
